@@ -3,10 +3,6 @@ name: Windows RDP Free Node 2
 on:
   workflow_dispatch:
 
-env:
-  RDP_USER: khangnode2
-  RDP_PASS: ${{ secrets.RDP_PASS }}
-
 jobs:
   windows-rdp:
     name: Khoi Dong Windows RDP
@@ -23,6 +19,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         TAILSCALE_KEY: ${{ secrets.TAILSCALE_KEY }}
+        RDP_USER: khangnode2
         RDP_PASS: ${{ secrets.RDP_PASS }}
         REPO_NAME: ${{ github.repository }}
       run: pwsh -ExecutionPolicy Bypass -File .\start.ps1
